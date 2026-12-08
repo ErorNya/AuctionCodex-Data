@@ -3,5 +3,10 @@
     "file": "CAMWOW-EU4-Realm-3-PvE-Alliance.txt",
     "latest": 1795001482,
     "scans": 12
+  },
+  "EU Normal-Alliance": {
+    "file": "EU-Normal-Alliance.txt",
+    "latest": 1796733459,
+    "scans": 2
   }
 }
