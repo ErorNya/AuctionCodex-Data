@@ -3,6 +3,8 @@
 
   <h1>ForeverFlip community data</h1>
 
+  <p><a href="https://discord.gg/4GCQkCXE2S">Discord · EN / UA</a> — help and scan partners / допомога та партнери для сканування.</p>
+
   <p>Full auction house scans of WoW Forever, shared by players through the
   <a href="https://github.com/ErorNya/ForeverFlip">ForeverFlip</a> addon.</p>
 
