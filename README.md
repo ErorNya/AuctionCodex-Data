@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Danissemo/ForeverFlip/main/.github/assets/logo.svg" width="96" alt="ForeverFlip" />
+  <img src="https://raw.githubusercontent.com/ErorNya/ForeverFlip/main/.github/assets/logo.svg" width="96" alt="ForeverFlip" />
 
   <h1>ForeverFlip community data</h1>
 
   <p>Full auction house scans of WoW Forever, shared by players through the
-  <a href="https://github.com/Danissemo/ForeverFlip">ForeverFlip</a> addon.</p>
+  <a href="https://github.com/ErorNya/ForeverFlip">ForeverFlip</a> addon.</p>
 
-  <a href="https://github.com/Danissemo/ForeverFlip-Data/actions/workflows/aggregate.yml"><img src="https://img.shields.io/github/actions/workflow/status/Danissemo/ForeverFlip-Data/aggregate.yml?label=aggregate" alt="Aggregate" /></a>
+  <a href="https://github.com/ErorNya/ForeverFlip-Data/actions/workflows/aggregate.yml"><img src="https://img.shields.io/github/actions/workflow/status/ErorNya/ForeverFlip-Data/aggregate.yml?label=aggregate" alt="Aggregate" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-f5b52e" alt="CC0 1.0" /></a>
 </div>
 
@@ -46,7 +46,7 @@ FFR1|<realm>-<faction>|<unix time>|<realm>|<faction>|<addon version>|<auctions>|
 
 An empty line is an auction the game could not read. The seal is the checksum the addon computed
 while reading the scan (`compute_seal` in `ffscan.py`). Read the files with the
-[`sync/ffscan.py`](https://github.com/Danissemo/ForeverFlip/blob/main/sync/ffscan.py) module of the
+[`sync/ffscan.py`](https://github.com/ErorNya/ForeverFlip/blob/main/sync/ffscan.py) module of the
 addon repository (`decode_raw`).
 
 ## 📊 Summary format (FF1)
@@ -58,7 +58,7 @@ One scan per line: `FF1|<scope>|<time>|<key>,<usual>,<cheapest>,<units>;...` wit
 
 ## 🤝 Contributing scans
 
-1. Install [ForeverFlip](https://github.com/Danissemo/ForeverFlip) and turn on **Settings → Sharing →
+1. Install [ForeverFlip](https://github.com/ErorNya/ForeverFlip) and turn on **Settings → Sharing →
    Keep my full scans for the ForeverFlip Sync helper**.
 2. Run the **ForeverFlip Sync** helper next to the game with a token of any GitHub account at least
    7 days old (`gh auth login`, or a classic token with the scopes `gist` and `public_repo`).
@@ -67,7 +67,7 @@ One scan per line: `FF1|<scope>|<time>|<key>,<usual>,<cheapest>,<units>;...` wit
 The helper and this repository check every scan: its seal, format, age and values. A scan is
 published in the summaries only after a scan of another player of the same auction house, taken
 within 3 hours, confirms it, and only with the items whose prices agree. See
-[Safeguards](https://github.com/Danissemo/ForeverFlip/blob/main/docs/community.md#safeguards).
+[Safeguards](https://github.com/ErorNya/ForeverFlip/blob/main/docs/community.md#safeguards).
 
 ## 📄 License
 
