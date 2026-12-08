@@ -1,5 +1,5 @@
 {
-  "checked_at": 1796748330,
+  "checked_at": 1796750799,
   "format": 1,
   "markets": {
     "CAMWOW EU4 Realm 3 PvE-Alliance": {
@@ -20,17 +20,17 @@
     },
     "EU Normal-Alliance": {
       "file": "EU-Normal-Alliance.txt",
-      "latest_published": 1796747192,
-      "latest_scan": 1796747192,
+      "latest_published": 1796750109,
+      "latest_scan": 1796750109,
       "product": "wowf",
       "published": 12,
-      "published_at": 1796748330,
+      "published_at": 1796750799,
       "reason": null,
       "recent": 12,
-      "registered": 12,
+      "registered": 13,
       "reliable": true,
       "statuses": {
-        "trusted": 12
+        "trusted": 13
       },
       "uploaders": 1
     }
