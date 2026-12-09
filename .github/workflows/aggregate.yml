@@ -1,6 +1,6 @@
 name: Aggregate scans
 
-# Checks and archives the scans players upload with the ForeverFlip Sync helper (issues "Scan upload:"),
+# Checks and archives the scans players upload with the Auction Codex Sync helper (issues "Scan upload:"),
 # confirms them against each other and refreshes the shared summaries. The issue text is only read
 # by the Python script through the API, never put into a shell command.
 on:
@@ -29,7 +29,7 @@ jobs:
 
       - uses: actions/checkout@v7
         with:
-          repository: ErorNya/ForeverFlip
+          repository: ErorNya/AuctionCodex
           path: tool
           sparse-checkout: sync
 
