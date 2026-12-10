@@ -23,9 +23,12 @@ jobs:
     if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Scan upload:')
     runs-on: ubuntu-latest
     steps:
+      # main, not the commit the issue event names: a run queued behind another one must start from
+      # what that run pushed, or its own push is rejected after it has archived and closed uploads.
       - uses: actions/checkout@v7
         with:
           path: data
+          ref: main
 
       - uses: actions/checkout@v7
         with:
@@ -40,7 +43,7 @@ jobs:
       - name: Check, archive and confirm scans, update the summaries
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python tool/sync/aggregate.py --data data
+        run: python tool/sync/aggregate.py --data data --defer-completion
 
       - name: Commit the summaries
         working-directory: data
@@ -52,5 +55,14 @@ jobs:
             echo "Nothing new."
           else
             git commit -m "Update scans and shared summaries"
-            git push
+            for attempt in 1 2 3; do
+              git push && exit 0
+              git pull --rebase origin main || exit 1
+            done
+            exit 1
           fi
+
+      - name: Complete registered upload issues after the data is pushed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tool/sync/aggregate.py --data data --complete-only

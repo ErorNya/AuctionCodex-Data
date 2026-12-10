@@ -23,7 +23,9 @@
 
 Players upload with issues titled **Scan upload: ...** that point to a secret gist. [A
 workflow](.github/workflows/aggregate.yml) runs on each such issue and every 30 minutes: it checks the
-scan, archives it, answers in the issue, closes it, and publishes confirmed scans in the summaries.
+scan, archives it, and publishes confirmed scans in the summaries. It commits and pushes the
+registry and summaries before acknowledging accepted uploads and closing their issues. If
+processing or publishing fails, accepted issues stay open for a later retry.
 
 ## 🧾 Full scan format (`.ffr.gz`, FFR1)
 
