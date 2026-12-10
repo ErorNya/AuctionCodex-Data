@@ -30,11 +30,11 @@ jobs:
           path: data
           ref: main
 
+      # The aggregator is part of Auction Codex Sync, which has its own repository.
       - uses: actions/checkout@v7
         with:
-          repository: ErorNya/AuctionCodex
+          repository: ErorNya/AuctionCodexSync
           path: tool
-          sparse-checkout: sync
 
       - uses: actions/setup-python@v7
         with:
@@ -43,7 +43,7 @@ jobs:
       - name: Check, archive and confirm scans, update the summaries
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python tool/sync/aggregate.py --data data --defer-completion
+        run: python tool/aggregate.py --data data --defer-completion
 
       - name: Commit the summaries
         working-directory: data
@@ -65,4 +65,4 @@ jobs:
       - name: Complete registered upload issues after the data is pushed
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python tool/sync/aggregate.py --data data --complete-only
+        run: python tool/aggregate.py --data data --complete-only

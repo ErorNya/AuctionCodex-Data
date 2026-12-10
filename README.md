@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-f5b52e" alt="CC0 1.0" /></a>
 </div>
 
-## 📦 What is here
+## What is here
 
 | Where | What | Use |
 |---|---|---|
@@ -27,7 +27,7 @@ scan, archives it, and publishes confirmed scans in the summaries. It commits an
 registry and summaries before acknowledging accepted uploads and closing their issues. If
 processing or publishing fails, accepted issues stay open for a later retry.
 
-## 🧾 Full scan format (`.ffr.gz`, FFR1)
+## Full scan format (`.ffr.gz`, FFR1)
 
 A gzip-compressed UTF-8 text. The first line is a header, then one line per auction, in the order the
 server listed them (the order the auctions were created):
@@ -50,17 +50,17 @@ FFR1|<realm>-<faction>|<unix time>|<realm>|<faction>|<addon version>|<auctions>|
 
 An empty line is an auction the game could not read. The seal is the checksum the addon computed
 while reading the scan (`compute_seal` in `ffscan.py`). Read the files with the
-[`sync/ffscan.py`](https://github.com/ErorNya/AuctionCodex/blob/main/sync/ffscan.py) module of the
-addon repository (`decode_raw`).
+[`ffscan.py`](https://github.com/ErorNya/AuctionCodexSync/blob/main/ffscan.py) module of the
+Sync repository (`decode_raw`).
 
-## 📊 Summary format (FF1)
+## Summary format (FF1)
 
 One scan per line: `FF1|<scope>|<time>|<key>,<usual>,<cheapest>,<units>;...` with numbers in base 36 and
 `%`, `,`, `;`, `|` in item keys written as `%XX`. Keys are `c:<id>`, `i:<id>` or
 `g:<id>:<lower-case name>`. The usual price is the cheapest price of the 2% price bucket that reaches
 30% of the listed units.
 
-## 🤝 Contributing scans
+## Contributing scans
 
 1. Install [Auction Codex](https://github.com/ErorNya/AuctionCodex) and turn on **Settings → Sharing →
    Keep my full scans for the Auction Codex Sync helper**.
@@ -73,7 +73,7 @@ published in the summaries only after a scan of another player of the same aucti
 within 3 hours, confirms it, and only with the items whose prices agree. See
 [Safeguards](https://github.com/ErorNya/AuctionCodex/blob/main/docs/community.md#safeguards).
 
-## 📄 License
+## License
 
 The data is published under [CC0 1.0](LICENSE): use it for
 anything. World of Warcraft is a trademark of Blizzard Entertainment; this project is not affiliated
