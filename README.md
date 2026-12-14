@@ -6,7 +6,7 @@
   <p><a href="https://discord.gg/4GCQkCXE2S">Discord · EN / UA</a> — help and scan partners / допомога та партнери для сканування.</p>
 
   <p>Full auction house scans of WoW Forever, shared by players through the
-  <a href="https://github.com/ErorNya/AuctionCodex">Auction Codex</a> addon (formerly ForeverFlip).</p>
+  <a href="https://github.com/ErorNya/AuctionCodex">Auction Codex</a> addon.</p>
 
   <a href="https://github.com/ErorNya/AuctionCodex-Data/actions/workflows/aggregate.yml"><img src="https://img.shields.io/github/actions/workflow/status/ErorNya/AuctionCodex-Data/aggregate.yml?label=aggregate" alt="Aggregate" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-f5b52e" alt="CC0 1.0" /></a>
@@ -49,8 +49,8 @@ FFR1|<realm>-<faction>|<unix time>|<realm>|<faction>|<addon version>|<auctions>|
 | `name` | Full item name, for gear only (random endings such as "of the Bear" are told apart by name) |
 
 An empty line is an auction the game could not read. The seal is the checksum the addon computed
-while reading the scan (`compute_seal` in `ffscan.py`). Read the files with the
-[`ffscan.py`](https://github.com/ErorNya/AuctionCodexSync/blob/main/ffscan.py) module of the
+while reading the scan (`compute_seal` in `acxscan.py`). Read the files with the
+[`acxscan.py`](https://github.com/ErorNya/AuctionCodexSync/blob/main/acxscan.py) module of the
 Sync repository (`decode_raw`).
 
 ## Summary format (FF1)
