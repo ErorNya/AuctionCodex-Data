@@ -34,7 +34,7 @@ jobs:
       # The aggregator is part of Forever Flip Sync, which has its own repository.
       - uses: actions/checkout@v7
         with:
-          repository: ErorNya/AuctionCodexSync
+          repository: ErorNya/ForeverFlipSync
           path: tool
 
       - uses: actions/setup-python@v7

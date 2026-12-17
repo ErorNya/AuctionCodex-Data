@@ -6,9 +6,9 @@
   <p><a href="https://discord.gg/4GCQkCXE2S">Discord · EN / UA</a> — help and scan partners / допомога та партнери для сканування.</p>
 
   <p>Full auction house scans of WoW Forever, shared by players through the
-  <a href="https://github.com/ErorNya/AuctionCodex">Forever Flip</a> addon.</p>
+  <a href="https://github.com/ErorNya/ForeverFlip">Forever Flip</a> addon.</p>
 
-  <a href="https://github.com/ErorNya/AuctionCodex-Data/actions/workflows/aggregate.yml"><img src="https://img.shields.io/github/actions/workflow/status/ErorNya/AuctionCodex-Data/aggregate.yml?label=aggregate" alt="Aggregate" /></a>
+  <a href="https://github.com/ErorNya/ForeverFlip-Data/actions/workflows/aggregate.yml"><img src="https://img.shields.io/github/actions/workflow/status/ErorNya/ForeverFlip-Data/aggregate.yml?label=aggregate" alt="Aggregate" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-f5b52e" alt="CC0 1.0" /></a>
 </div>
 
@@ -50,7 +50,7 @@ FFR1|<realm>-<faction>|<unix time>|<realm>|<faction>|<addon version>|<auctions>|
 
 An empty line is an auction the game could not read. The seal is the checksum the addon computed
 while reading the scan (`compute_seal` in `ffscan.py`). Read the files with the
-[`ffscan.py`](https://github.com/ErorNya/AuctionCodexSync/blob/main/ffscan.py) module of the
+[`ffscan.py`](https://github.com/ErorNya/ForeverFlipSync/blob/main/ffscan.py) module of the
 Sync repository (`decode_raw`).
 
 ## Summary format (FF1)
@@ -62,7 +62,7 @@ One scan per line: `FF1|<scope>|<time>|<key>,<usual>,<cheapest>,<units>;...` wit
 
 ## Contributing scans
 
-1. Install [Forever Flip](https://github.com/ErorNya/AuctionCodex) and turn on **Settings → Sharing →
+1. Install [Forever Flip](https://github.com/ErorNya/ForeverFlip) and turn on **Settings → Sharing →
    Keep my full scans for the Forever Flip Sync helper**.
 2. Run the **Forever Flip Sync** helper next to the game with a token of any GitHub account at least
    7 days old (`gh auth login`, or a classic token with the scopes `gist` and `public_repo`).
@@ -71,7 +71,7 @@ One scan per line: `FF1|<scope>|<time>|<key>,<usual>,<cheapest>,<units>;...` wit
 The helper and this repository check every scan: its seal, format, age and values. A scan is
 published in the summaries only after a scan of another player of the same auction house, taken
 within 3 hours, confirms it, and only with the items whose prices agree. See
-[Safeguards](https://github.com/ErorNya/AuctionCodex/blob/main/docs/community.md#safeguards).
+[Safeguards](https://github.com/ErorNya/ForeverFlip/blob/main/docs/community.md#safeguards).
 
 ## License
 
@@ -82,6 +82,6 @@ journals or the separate Blizzard API feed. Only submit scans you can share publ
 under CC0. Keep credentials and personal information out of uploads.
 
 The project's original workflow code in this revision uses [GNU GPL version 3 only](LICENSE-CODE).
-The [aggregator](https://github.com/ErorNya/AuctionCodexSync) runs from its separate source
+The [aggregator](https://github.com/ErorNya/ForeverFlipSync) runs from its separate source
 repository under the terms of the version checked out. Running it does not put its output under
 the GPL. World of Warcraft is a trademark of Blizzard Entertainment. This project is independent.
