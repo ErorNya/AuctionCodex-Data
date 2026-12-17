@@ -1,11 +1,15 @@
 CC0 1.0 Universal (Public Domain Dedication)
 
-To the extent possible under law, the contributors of the Auction Codex community data have waived
+To the extent possible under law, the contributors of the Forever Flip community data have waived
 all copyright and related or neighboring rights to the auction house scans and summaries published
 in this repository and its releases. This work is published from the repository
 https://github.com/ErorNya/AuctionCodex-Data.
 
 The full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+This dedication covers the community data described above. For original workflow
+code in this revision, see LICENSE-CODE (GNU General Public License version 3 only).
+Third-party rights and prior grants remain in effect.
 
 World of Warcraft is a trademark of Blizzard Entertainment. This project is not affiliated with or
 endorsed by Blizzard Entertainment.

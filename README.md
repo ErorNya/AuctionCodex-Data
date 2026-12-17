@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/ErorNya/AuctionCodex/main/.github/assets/logo.svg" width="96" alt="Auction Codex" />
+  <img src=".github/logo.svg" width="96" alt="Forever Flip" />
 
-  <h1>Auction Codex community data</h1>
+  <h1>Forever Flip community data</h1>
 
   <p><a href="https://discord.gg/4GCQkCXE2S">Discord · EN / UA</a> — help and scan partners / допомога та партнери для сканування.</p>
 
   <p>Full auction house scans of WoW Forever, shared by players through the
-  <a href="https://github.com/ErorNya/AuctionCodex">Auction Codex</a> addon.</p>
+  <a href="https://github.com/ErorNya/AuctionCodex">Forever Flip</a> addon.</p>
 
   <a href="https://github.com/ErorNya/AuctionCodex-Data/actions/workflows/aggregate.yml"><img src="https://img.shields.io/github/actions/workflow/status/ErorNya/AuctionCodex-Data/aggregate.yml?label=aggregate" alt="Aggregate" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-f5b52e" alt="CC0 1.0" /></a>
@@ -17,7 +17,7 @@
 | Where | What | Use |
 |---|---|---|
 | Releases `raw-YYYY-MM-DD` | **Full scans, unchanged**: every auction of a full scan, in scan order, one `.ffr.gz` file per scan | Any analysis: prices, sales, sellers' behaviour, history |
-| [`shared/`](shared) | Summaries of the 12 newest scans of each auction house (`<realm>-<faction>.txt`) and an index | Downloaded by the Auction Codex Sync helper for the addon |
+| [`shared/`](shared) | Summaries of the 12 newest scans of each auction house (`<realm>-<faction>.txt`) and an index | Downloaded by the Forever Flip Sync helper for the addon |
 | [`registry/scans.jsonl`](registry) | One line per archived scan: file, auction house, time, uploader, SHA-256, seal, status (`trusted`, `pending`, `confirmed`, `unconfirmed`) and the confirming scans | Choosing scans for an analysis |
 | [`registry/uploaders.json`](registry/uploaders.json) | Trusted and banned accounts | Maintained by hand |
 
@@ -49,8 +49,8 @@ FFR1|<realm>-<faction>|<unix time>|<realm>|<faction>|<addon version>|<auctions>|
 | `name` | Full item name, for gear only (random endings such as "of the Bear" are told apart by name) |
 
 An empty line is an auction the game could not read. The seal is the checksum the addon computed
-while reading the scan (`compute_seal` in `acxscan.py`). Read the files with the
-[`acxscan.py`](https://github.com/ErorNya/AuctionCodexSync/blob/main/acxscan.py) module of the
+while reading the scan (`compute_seal` in `ffscan.py`). Read the files with the
+[`ffscan.py`](https://github.com/ErorNya/AuctionCodexSync/blob/main/ffscan.py) module of the
 Sync repository (`decode_raw`).
 
 ## Summary format (FF1)
@@ -62,9 +62,9 @@ One scan per line: `FF1|<scope>|<time>|<key>,<usual>,<cheapest>,<units>;...` wit
 
 ## Contributing scans
 
-1. Install [Auction Codex](https://github.com/ErorNya/AuctionCodex) and turn on **Settings → Sharing →
-   Keep my full scans for the Auction Codex Sync helper**.
-2. Run the **Auction Codex Sync** helper next to the game with a token of any GitHub account at least
+1. Install [Forever Flip](https://github.com/ErorNya/AuctionCodex) and turn on **Settings → Sharing →
+   Keep my full scans for the Forever Flip Sync helper**.
+2. Run the **Forever Flip Sync** helper next to the game with a token of any GitHub account at least
    7 days old (`gh auth login`, or a classic token with the scopes `gist` and `public_repo`).
    Downloading needs nothing.
 
@@ -75,6 +75,13 @@ within 3 hours, confirms it, and only with the items whose prices agree. See
 
 ## License
 
-The data is published under [CC0 1.0](LICENSE): use it for
-anything. World of Warcraft is a trademark of Blizzard Entertainment; this project is not affiliated
-with Blizzard.
+The [CC0 1.0 dedication](LICENSE) applies to published community scans and summaries
+to the extent their contributors hold rights in them. It does not waive anyone else's
+rights or grant rights to account records, personal identifiers, game assets, private
+journals or the separate Blizzard API feed. Only submit scans you can share publicly
+under CC0. Keep credentials and personal information out of uploads.
+
+The project's original workflow code in this revision uses [GNU GPL version 3 only](LICENSE-CODE).
+The [aggregator](https://github.com/ErorNya/AuctionCodexSync) runs from its separate source
+repository under the terms of the version checked out. Running it does not put its output under
+the GPL. World of Warcraft is a trademark of Blizzard Entertainment. This project is independent.

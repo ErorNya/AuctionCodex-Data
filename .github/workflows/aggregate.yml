@@ -1,6 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-only
 name: Aggregate scans
 
-# Checks and archives the scans players upload with the Auction Codex Sync helper (issues "Scan upload:"),
+# Checks and archives the scans players upload with the Forever Flip Sync helper (issues "Scan upload:"),
 # confirms them against each other and refreshes the shared summaries. The issue text is only read
 # by the Python script through the API, never put into a shell command.
 on:
@@ -30,7 +31,7 @@ jobs:
           path: data
           ref: main
 
-      # The aggregator is part of Auction Codex Sync, which has its own repository.
+      # The aggregator is part of Forever Flip Sync, which has its own repository.
       - uses: actions/checkout@v7
         with:
           repository: ErorNya/AuctionCodexSync
