@@ -63,7 +63,7 @@ One scan per line: `FF1|<scope>|<time>|<key>,<usual>,<cheapest>,<units>;...` wit
 ## Contributing scans
 
 1. Install [Forever Flip](https://github.com/ErorNya/ForeverFlip) and turn on **Settings → Sharing →
-   Keep my full scans for the Forever Flip Sync helper**.
+   Keep scans for Forever Flip Sync**.
 2. Run the **Forever Flip Sync** helper next to the game with a token of any GitHub account at least
    7 days old (`gh auth login`, or a classic token with the scopes `gist` and `public_repo`).
    Downloading needs nothing.
