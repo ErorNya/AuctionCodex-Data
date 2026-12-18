@@ -44,6 +44,8 @@ jobs:
       - name: Check, archive and confirm scans, update the summaries
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # Optional: a token that reads gists, so uploads are not held by the anonymous rate limit.
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
         run: python tool/aggregate.py --data data --defer-completion
 
       - name: Commit the summaries
