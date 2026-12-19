@@ -12,6 +12,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-f5b52e" alt="CC0 1.0" /></a>
 </div>
 
+## Current client compatibility
+
+The current stable client is [Forever Flip 0x36 + Sync 0xAD](https://github.com/ErorNya/ForeverFlip/releases/tag/v3.6.0).
+The public Sync helper downloads community summaries without a site account. Its separate site-price
+route is limited to seven daily slots. This repository still contains community scan summaries and
+full scans, not the private site price packs.
+
 ## What is here
 
 | Where | What | Use |
