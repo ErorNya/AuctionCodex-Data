@@ -24,8 +24,8 @@ full scans, not the private site price packs.
 | Where | What | Use |
 |---|---|---|
 | Releases `raw-YYYY-MM-DD` | **Full scans, unchanged**: every auction of a full scan, in scan order, one `.ffr.gz` file per scan | Any analysis: prices, sales, sellers' behaviour, history |
-| [`shared/`](shared) | Summaries of the 12 newest scans of each auction house (`<realm>-<faction>.txt`) and an index | Downloaded by the Forever Flip Sync helper for the addon |
-| [`registry/scans.jsonl`](registry) | One line per archived scan: file, auction house, time, uploader, SHA-256, seal, status (`trusted`, `pending`, `confirmed`, `unconfirmed`) and the confirming scans | Choosing scans for an analysis |
+| [`shared/`](shared) | Up to 12 published summaries per auction house, an index and [market status](shared/status.json) | Downloaded by the Forever Flip Sync helper for the addon |
+| [`registry/scans.jsonl`](registry/scans.jsonl) | One line per archived scan with file, auction house, time, uploader, SHA-256, seal, status (`trusted`, `pending`, `confirmed`, `unconfirmed`, `disputed`) and confirming scans | Choosing scans for an analysis |
 | [`registry/uploaders.json`](registry/uploaders.json) | Trusted and banned accounts | Maintained by hand |
 
 Players upload with issues titled **Scan upload: ...** that point to a secret gist. [A
@@ -33,6 +33,11 @@ workflow](.github/workflows/aggregate.yml) runs on each such issue and every 30 
 scan, archives it, and publishes confirmed scans in the summaries. It commits and pushes the
 registry and summaries before acknowledging accepted uploads and closing their issues. If
 processing or publishing fails, accepted issues stay open for a later retry.
+
+Forever markets use `shared/<realm>-<faction>.txt`. Retail markets use a separate folder
+per region, for example `shared/retail-eu/<realm>-Server.txt`. A registry entry for Retail
+includes the market. Check the newest published time in that market's `status.json` before
+using a summary. An archived scan may still be awaiting confirmation.
 
 ## Full scan format (`.ffr.gz`, FFR1)
 
@@ -71,13 +76,18 @@ One scan per line: `FF1|<scope>|<time>|<key>,<usual>,<cheapest>,<units>;...` wit
 
 1. Install [Forever Flip](https://github.com/ErorNya/ForeverFlip) and turn on **Settings → Sharing →
    Keep scans for Forever Flip Sync**.
-2. Run the **Forever Flip Sync** helper next to the game with a token of any GitHub account at least
-   7 days old (`gh auth login`, or a classic token with the scopes `gist` and `public_repo`).
-   Downloading needs nothing.
+2. Take a complete **Full scan** and use `/reload` or log out to save it. In Sync, check **Game**.
+   Downloading community summaries and seven-day site prices requires no sign-in.
+3. If you want to contribute publicly, choose **Data sources → GitHub → Sign in** in Sync.
+   Use a GitHub account at least seven days old. Signing in through Sync enables **Share my full
+   scans publicly**. Turn it off to stop future uploads. The issue links your GitHub account
+   to the scan. A secret gist linked from a public issue is visible to others.
 
-The helper and this repository check every scan: its seal, format, age and values. A scan is
-published in the summaries only after a scan of another player of the same auction house, taken
-within 3 hours, confirms it, and only with the items whose prices agree. See
+Sync and the aggregator check the scan's seal, format, age and values. Trusted uploads skip
+peer confirmation. Other scans need an independent scan of the same house within three hours
+with at least half the auctions in common. Only agreeing items can enter the summary. Scans
+without confirmation after 24 hours stay in the archive. The history check can mark a scan
+`disputed` and withhold its prices. See
 [Safeguards](https://github.com/ErorNya/ForeverFlip/blob/main/docs/community.md#safeguards).
 
 ## License
